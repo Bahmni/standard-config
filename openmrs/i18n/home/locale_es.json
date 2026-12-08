@@ -30,5 +30,6 @@
   "HOME_MODULE_REGISTRATION": "Registro",
   "HOME_MODULE_REPORTS": "Reportes",
   "MODULE_LABEL_REGISTRATION_LEGACY_KEY": "Registro (Legado)",
-  "MODULE_LABEL_APPOINTMENT_SCHEDULING_LEGACY_KEY": "Calendarización de Cita (Legado)"
+  "MODULE_LABEL_APPOINTMENT_SCHEDULING_LEGACY_KEY": "Calendarización de Cita (Legado)",
+  "MODULE_LABEL_CLINICAL_LEGACY_KEY": "Clínico (Heredado)"
 }
