@@ -6,11 +6,12 @@
       "orderSet": {
         "calculateDoseOnlyOnCurrentVisitValues": false,
         "showRulesInMedication":true,
-        "hideDefaultRuleList": ["mg/m2", "customrule", "Chemotherapy"],
+        "hideDefaultRuleList": ["customrule", "Chemotherapy"],
         "dosageRuleUnitsMap": {
           "mg/kg":  ["mg"],
           "mcg/kg": ["mcg"],
-          "ml/kg":  ["ml"]
+          "ml/kg":  ["ml"],
+          "mg/m2":  ["mg"]
         }
       },
       "inputOptionsConfig": {
