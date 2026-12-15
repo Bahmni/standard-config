@@ -1,15 +1,6 @@
 {
   "defaultVisitType": "OPD",
   "patientInformation": {
-    "defaultIdentifierPrefix": "ABC",
-    "patientNameDisplayOrder": [
-      "firstName",
-      "middleName",
-      "lastName"
-    ],
-    "showBirthTime": true,
-    "showDOBEstimated": true,
-    "showEnterManually": false,
     "addressHierarchy": {
       "showAddressFieldsTopDown": false,
       "strictAutocompleteFromLevel": "postalCode"
@@ -80,6 +71,18 @@
             "name": "dateOfBirth",
             "required": true,
             "shown": true
+          },
+          {
+            "name": "dateOfBirthEstimated",
+            "shown": true
+          },
+          {
+            "name": "birthTime",
+            "shown": true
+          },
+          {
+            "name": "patientIdEnteredManually",
+            "shown": false
           }
         ]
       },
