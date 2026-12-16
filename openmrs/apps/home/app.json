@@ -5,5 +5,10 @@
       "id": "org.bahmni.home.dashboard",
       "description": "Bahmni Home Page"
     }
-  ]
+  ],
+  "config": {
+    "enableFormDraftFeature": true,
+    "homeUrl": "/bahmni-v2/home",
+    "enableCommandPalette": true
+  }
 }

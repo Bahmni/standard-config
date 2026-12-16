@@ -59,6 +59,9 @@
     },
     "additionalInfoColumns": {"Language": "English"},
     "enableAppointmentStatusOption": true,
-    "enableDetailedSummaryView": true
+    "enableDetailedSummaryView": true,
+    "enableAppointmentReasons": true,
+    "appointmentReasonConceptSet": "Appointment Reasons",
+    "enableAppointmentNumber": true
   }
 }

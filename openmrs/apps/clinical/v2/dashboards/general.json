@@ -1,6 +1,24 @@
 {
   "sections": [
     {
+      "name": "Visits",
+      "translationKey": "DASHBOARD_TITLE_VISITS_KEY",
+      "icon": "fa-calendar-days",
+      "controls": [
+        {
+          "type": "visits",
+          "requiredPrivileges": ["Get Visits"],
+          "config": {
+            "maximumNoOfVisits": 4,
+            "fields": ["status", "location"],
+            "navigationURL": "/bahmni/clinical/index.html#/default/patient/{patientUuid}/dashboard/visit/{id}/",
+            "ipdDashboardUrl": "/bahmni/clinical/index.html#/default/patient/{patientUuid}/dashboard/visit/ipd/{id}",
+            "ipdVisitTypes": ["IPD"]
+          }
+        }
+      ]
+    },
+    {
       "name": "Basic Details",
       "translationKey": "DASHBOARD_TITLE_BASIC_DETAILS_KEY",
       "icon": "fa-user",
@@ -18,6 +36,7 @@
               "Consultation Images",
               "Consultation Videos"
             ],
+            "hideThumbnail": false,
             "conceptUuid": [
               "1342AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "9bb0795c-4ff0-0305-1990-000000000005",
@@ -32,7 +51,8 @@
             "conceptNames": [
               "Chief Complaint Record",
               "History of present illness"
-            ]
+            ],
+            "hideThumbnail": false
           }
         }
       ]
@@ -43,40 +63,15 @@
       "icon": "fa-hand-dots",
       "controls": [
         {
-          "type": "allergies"
-        }
-      ]
-    },
-    {
-      "name": "Programs",
-      "translationKey": "DASHBOARD_TITLE_PROGRAMS_KEY",
-      "icon": "fa-clipboard-list",
-      "controls": [
-        {
-          "type": "programs",
+          "type": "allergies",
           "config": {
-            "fields": [
-              "programName",
-              "ID_Number",
-              "startDate",
-              "endDate",
-              "outcome",
-              "state"
+            "actions": [
+              {
+                "label": "Edit",
+                "type": "edit",
+                "requiredPrivilege": ["Edit Allergies"]
+              }
             ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "Forms",
-      "translationKey": "DASHBOARD_TITLE_FORMS_DISPLAY_CONTROL_KEY",
-      "icon": "fa-clipboard-list",
-      "controls": [
-        {
-          "type": "forms",
-          "config": {
-            "numberOfVisits": 10,
-            "showEditForActiveEncounter": true
           }
         }
       ]
@@ -87,22 +82,25 @@
       "icon": "fa-stethoscope",
       "controls": [
         {
-          "type": "conditions"
+          "type": "conditions",
+          "requiredPrivileges": ["Get Conditions"],
+          "config": {
+            "encounterType": "Consultation",
+            "pageSize": 5,
+            "actions": [
+              {
+                "label": "Actions",
+                "type": "actions",
+                "requiredPrivilege": ["Edit Conditions"]
+              }
+            ]
+          }
         },
         {
-          "type": "diagnoses"
-        }
-      ]
-    },
-    {
-      "name": "Vaccinations",
-      "translationKey": "DASHBOARD_TITLE_VACCINATION_KEY",
-      "icon": "fa-syringe",
-      "controls": [
-        {
-          "type": "treatment",
+          "type": "diagnoses",
+          "requiredPrivileges": ["Get Diagnoses"],
           "config": {
-            "code": ["http://hl7.org/fhir/sid/cvx|"]
+            "pageSize": 5
           }
         }
       ]
@@ -113,19 +111,44 @@
       "icon": "fa-pills",
       "controls": [
         {
-          "type": "treatment"
+          "type": "treatment",
+          "requiredPrivileges": ["Get Orders"],
+          "config": {
+            "actions": [
+              {
+                "label": "Edit",
+                "type": "edit",
+                "encounterType": "Consultation",
+                "requiredPrivilege": ["Edit Orders"]
+              },
+              {
+                "label": "Stop",
+                "type": "stop",
+                "encounterType": "Consultation",
+                "requiredPrivilege": ["Edit Orders"]
+              }
+            ]
+          }
         }
       ]
     },
     {
-      "name": "Procedures",
-      "translationKey": "DASHBOARD_TITLE_PROCEDURES_KEY",
-      "icon": "fa-flask",
+      "name": "Flowsheet",
+      "translationKey": "DASHBOARD_TITLE_VITALS_FLOWSHEET_KEY",
+      "icon": "fa-table",
       "controls": [
         {
-          "type": "ordersControl",
+          "type": "flowSheet",
           "config": {
-            "orderType": "Procedure Order"
+            "latestCount": 5,
+            "groupBy": "obstime",
+            "obsConcepts": [
+              "Temperature",
+              "Pulse",
+              "Respiratory rate",
+              "Blood Pressure",
+              "Body Position"
+            ]
           }
         }
       ]
@@ -160,22 +183,140 @@
       ]
     },
     {
-      "name": "Flowsheet",
-      "translationKey": "DASHBOARD_TITLE_VITALS_FLOWSHEET_KEY",
-      "icon": "fa-table",
+      "name": "Procedures",
+      "translationKey": "DASHBOARD_TITLE_PROCEDURES_KEY",
+      "icon": "fa-bed-pulse",
       "controls": [
         {
-          "type": "flowSheet",
+          "type": "ordersControl",
           "config": {
-            "latestCount": 5,
-            "groupBy": "obstime",
-            "obsConcepts": [
-              "Temperature",
-              "Pulse",
-              "Respiratory rate",
-              "Blood Pressure",
-              "Body Position"
+            "orderType": "Procedure Order"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Disposition",
+      "translationKey": "DASHBOARD_TITLE_DISPOSITION_KEY",
+      "icon": "fa-right-from-bracket",
+      "controls": [
+        {
+          "type": "disposition"
+        }
+      ]
+    },
+    {
+      "name": "Forms",
+      "translationKey": "DASHBOARD_TITLE_FORMS_DISPLAY_CONTROL_KEY",
+      "icon": "fa-clipboard-list",
+      "controls": [
+        {
+          "type": "forms",
+          "requiredPrivileges": ["Get Forms"],
+          "config": {
+            "numberOfVisits": 10,
+            "showEditForActiveEncounter": true,
+            "hideThumbnail": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Immunization History",
+      "translationKey": "DASHBOARD_TITLE_IMMUNISATION_KEY",
+      "icon": "fa-syringe",
+      "controls": [
+        {
+          "type": "immunizationHistory",
+          "config": {
+            "encounterType": "Immunization",
+            "startEncounterPrivilege": "app:clinical:addImmunizations"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vaccinations",
+      "translationKey": "DASHBOARD_TITLE_VACCINATION_KEY",
+      "icon": "fa-syringe",
+      "controls": [
+        {
+          "type": "treatment",
+          "config": {
+            "code": ["http://hl7.org/fhir/sid/cvx|"],
+            "actions": [
+              {
+                "label": "ADMINISTER_ACTION_LABEL",
+                "type": "administer",
+                "encounterType": "Immunization Administration",
+                "requiredPrivilege": ["Get Orders"]
+              }
             ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Appointments",
+      "translationKey": "APPOINTMENTS_DISPLAY_CONTROL_HEADING",
+      "icon": "fa-calendar",
+      "controls": [
+        {
+          "type": "appointments",
+          "config": {
+            "pageSize": 5,
+            "fields": [
+              "appointmentNumber",
+              "service",
+              "reason",
+              "appointmentDate",
+              "appointmentSlot",
+              "status",
+              "provider"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Documents",
+      "translationKey": "DOCUMENTS_TABLE_HEADING",
+      "icon": "fa-file-alt",
+      "controls": [
+        {
+          "type": "patientDocuments",
+          "requiredPrivileges": ["Get DocumentReference"],
+          "config": {
+            "fields": [
+              "documentIdentifier",
+              "documentType",
+              "attachments",
+              "uploadedOn",
+              "uploadedBy"
+            ],
+            "pageSize": 5
+          }
+        }
+      ]
+    },
+    {
+      "name": "Programs",
+      "translationKey": "DASHBOARD_TITLE_PROGRAMS_KEY",
+      "icon": "fa-book-medical",
+      "controls": [
+        {
+          "type": "programs",
+          "requiredPrivileges": ["Get Patient Programs"],
+          "config": {
+            "fields": [
+              { "name": "programName" },
+              { "name": "ID_Number" },
+              { "name": "startDate" },
+              { "name": "endDate" },
+              { "name": "outcome" },
+              { "name": "state" }
+            ],
+            "pageSize": 5
           }
         }
       ]

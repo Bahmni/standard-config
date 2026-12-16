@@ -1,4 +1,5 @@
 {
+  "PATIENT_DASHBOARD_REDIRECT": "Patient Dashboard",
   "REGISTRATION_SEARCH_CONFIG_KEY": "S<u>e</u>arch",
   "REGISTRATION_CREATE_NEW_CONFIG_KEY": "Create <u>N</u>ew",
   "REGISTRATION_SEARCH_CONFIG_ACCESS_KEY": "e",
@@ -55,5 +56,11 @@
   "REGISTRATION_LAST_NAME_VALIDATION": "Last name should contain only alphabets without space",
   "REGISTRATION_EMAIL_VALIDATION": "Should be a valid email address",
   "REGISTRATION_PHONE_NUMBER_VALIDATION": "Phone number should be numbers between 6 to 15 digits",
-  "REGISTRATION_ALTERNATE_PHONE_NUMBER_VALIDATION": "Alternate phone number should be numbers between 6 to 15 digits"
+  "REGISTRATION_ALTERNATE_PHONE_NUMBER_VALIDATION": "Alternate phone number should be numbers between 6 to 15 digits",
+  "REGISTRATION_SECTION_ADDRESS_DETAILS": "Address information",
+  "REGISTRATION_SECTION_CONTACT_DETAILS": "Contact information",
+  "REGISTRATION_SECTION_ADDITIONAL_INFO": "Additional information",
+  "REGISTRATION_SECTION_IDENTIFIERS": "Additional identifiers",
+  "REGISTRATION_SECTION_RELATIONSHIPS": "Relationship information",
+  "REGISTRATION_DEFAULT_SEARCH_LABEL": "Search"
 }
