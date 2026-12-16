@@ -10,7 +10,9 @@
         "dosageRuleUnitsMap": {
           "mg/kg":  ["mg"],
           "mcg/kg": ["mcg"],
-          "ml/kg":  ["ml"]
+          "ml/kg":  ["ml"],
+          "mg/m2":  ["mg"],
+          "Chemotherapy": ["mg"]
         }
       },
       "inputOptionsConfig": {
