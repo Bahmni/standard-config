@@ -5,7 +5,7 @@
 		"title_text": " "
 	},
 	"loginPage": {
-		"logo": "/bahmni_config/openmrs/apps/home/leslogo.png",
+		"logo": "/bahmni_config/openmrs/apps/home/logo.png",
 		"showHeaderText": true,
 		"showTitleText": false
 	},
