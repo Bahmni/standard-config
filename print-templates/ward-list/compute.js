@@ -10,8 +10,6 @@
  * Context expected: wardName, roomName, handler (sql search handler), optional columns (comma list),
  * occupiedBeds/totalBeds. Data expected: rows, headings, wardName, roomName, date, occupancy, labels.
  */
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
 const DEFAULT_LABELS = {
   title: 'Bed Management',
   moduleLabel: 'IPD',
@@ -22,12 +20,16 @@ const DEFAULT_LABELS = {
   occupiedLabel: 'Occupied',
 };
 
-// dd-MMM-yyyy, the legacy format (Bahmni.Common.Util.DateUtil "DD-MMM-YYYY").
-const legacyDate = () => {
-  const now = new Date();
-  const day = String(now.getDate()).padStart(2, '0');
-  return `${day}-${MONTHS[now.getMonth()]}-${now.getFullYear()}`;
-};
+// dd-MMM-yyyy, the legacy format (Bahmni.Common.Util.DateUtil "DD-MMM-YYYY"). Intl keeps the shape on any host
+// (the locale is pinned; the machine locale must not change a printed document) and needs no month table.
+const legacyDate = () =>
+  new Intl.DateTimeFormat('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  })
+    .format(new Date())
+    .replace(/ /g, '-');
 
 const cellText = (value) => {
   if (value === null || value === undefined) return '';
