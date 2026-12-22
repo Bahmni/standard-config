@@ -1,0 +1,13 @@
+{
+  "sources": {
+    "sqlRows": {
+      "api": "rest",
+      "resource": "/openmrs/ws/rest/v1/bahmnicore/sql",
+      "params": {
+        "q": "{{handler}}",
+        "v": "full",
+        "location_name": "{{roomName}}"
+      }
+    }
+  }
+}
