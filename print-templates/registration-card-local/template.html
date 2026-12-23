@@ -1,4 +1,5 @@
 {% extends "registration-card/template.html" %}
+{# Local-language variant of registration-card/template.html: keep the layout in step with it. #}
 
 {% block title %}{{ 'REGISTRATION_CARD' | t(computed.localeCode) }}{% endblock %}
 
@@ -75,7 +76,7 @@ body { font-family: Arial, Helvetica, 'Noto Sans', 'Nirmala UI', 'Arial Unicode 
         <tr>
           <td class="registrationCard-details-name"><span class="hindi-text">{{ row[0] | t(L) }}</span></td>
           <td class="registrationCard-details-seperator"> : </td>
-          <td>{{ row[1] | default('') }}</td>
+          <td>{% if row[0] == 'NAME' %}<span class="hindi-text">{{ row[1] | default('') }}</span>{% else %}{{ row[1] | default('') }}{% endif %}</td>
         </tr>
         {% endfor %}
         </tbody>
