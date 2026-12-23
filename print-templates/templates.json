@@ -14,6 +14,11 @@
       "id": "PRESCRIPTION_ENCOUNTER_V1",
       "name": "Encounter Prescription",
       "folder": "encounter-prescription"
+    },
+    {
+      "id": "WARD_LIST_V1",
+      "name": "Ward List",
+      "folder": "ward-list"
     }
   ]
 }
