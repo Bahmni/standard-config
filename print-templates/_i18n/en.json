@@ -24,6 +24,17 @@
   "NOTICE_SUNDAY_HOLIDAY":       "Sundays are holidays.",
   "CAUTION_SMOKING":             "Smoking, Tobacco chewing can cause cancer, heart diseases and ASTHMA.",
 
+  "REGISTRATION_CARD_LOCAL_LOCALE": "hi",
+  "RELATIVE":          "Relative",
+  "DISTRICT":          "District",
+  "GENDER_M":          "Male",
+  "GENDER_F":          "Female",
+  "GENDER_O":          "Other",
+  "GENDER_U":          "Unknown",
+  "AGE_UNIT_DAY":      "day(s)",
+  "AGE_UNIT_MONTH":    "month(s)",
+  "AGE_UNIT_YEAR":     "year(s)",
+
   "ENCOUNTER_PRESCRIPTION_TITLE": "Encounter Prescription",
   "PATIENT_ID":        "ID",
   "NONE_RECORDED":     "None",

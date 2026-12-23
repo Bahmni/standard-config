@@ -71,6 +71,11 @@
       "templateId": "REG_CARD_V1",
       "privileges": ["app:registration"],
       "shortcutKey": "p"
+    },
+    {
+      "translationKey": "REGISTRATION_PRINT_REGISTRATION_CARD_LOCAL",
+      "templateId": "REG_CARD_LOCAL_V1",
+      "privileges": ["app:registration"]
     }
   ],
   "registrationForm": {
