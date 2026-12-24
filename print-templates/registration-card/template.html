@@ -18,6 +18,8 @@ h1, h2, h3 { text-align: center; }
   overflow: scroll;
   margin: 0 auto;
   table-layout: fixed;
+  page-break-inside: avoid;
+  break-inside: avoid;
 }
 .registrationCard-print-table td.registrationCard-photo { padding-top: 2px; }
 
@@ -36,13 +38,12 @@ h1, h2, h3 { text-align: center; }
 
 .registrationCard-details {
   padding: 0mm 5mm 0mm 5mm;
-  table-layout: fixed;  
+  table-layout: fixed;
   width: 100%;
 }
-.registrationCard-details-name { width: 70px; white-space: nowrap; }
+.registrationCard-details-name { width: 70px; }
 .registrationCard-details-seperator { width: 20px; text-align: center; }
 .registrationCard-details td:last-child {
-  word-wrap: break-word;
   overflow-wrap: anywhere;
 }
 .registrationCard-details td { vertical-align: top; }
