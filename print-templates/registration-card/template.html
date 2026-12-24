@@ -34,9 +34,18 @@ h1, h2, h3 { text-align: center; }
 .print-table-right-header { text-align: center; width: 42mm; text-align: left; height: 12mm; }
 .registrationCard-location { padding: 5px 8px 8px 8px; }
 
-.registrationCard-details { padding: 0mm 5mm 0mm 5mm; }
-.registrationCard-details-name { width: 70px; }
+.registrationCard-details {
+  padding: 0mm 5mm 0mm 5mm;
+  table-layout: fixed;  
+  width: 100%;
+}
+.registrationCard-details-name { width: 70px; white-space: nowrap; }
 .registrationCard-details-seperator { width: 20px; text-align: center; }
+.registrationCard-details td:last-child {
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+.registrationCard-details td { vertical-align: top; }
 .hindi-text { vertical-align: bottom; }
 {% endblock %}
 
