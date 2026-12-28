@@ -19,17 +19,17 @@
     "order": 2,
     "requiredPrivilege": "app:clinical"
   },
-  "clinical": {
-    "id": "bahmni.clinical",
+  "clinicalNew": {
+    "id": "bahmni.clinical.new",
     "extensionPointId": "org.bahmni.home.dashboard",
     "type": "link",
     "translationKey": "MODULE_LABEL_CLINICAL_KEY",
-    "url": "/bahmni/clinical/index.html#/default/patient/search",
+    "url": "/bahmni-v2/clinical/",
     "icon": "fa-stethoscope",
     "order": 3,
     "requiredPrivilege": "app:clinical"
   },
-   "radiologyDocumentUpload": {
+  "radiologyDocumentUpload": {
     "id": "bahmni.radiology.document.upload",
     "extensionPointId": "org.bahmni.home.dashboard",
     "type": "link",
@@ -39,12 +39,12 @@
     "order": 4,
     "requiredPrivilege": "app:radiology-upload"
   },
-   "patientDocumentUpload": {
+  "patientDocumentUpload": {
     "id": "bahmni.patient.document.upload",
     "extensionPointId": "org.bahmni.home.dashboard",
     "type": "link",
     "translationKey": "MODULE_LABEL_PATIENT_DOCUMENTS_KEY",
-    "url": "/bahmni/document-upload/?encounterType=Patient Document&topLevelConcept=Patient Document&defaultOption=Patient file",
+    "url": "/bahmni-v2/patient-documents/",
     "icon": "fa-file-medical",
     "order": 5,
     "requiredPrivilege": "app:patient-documents"
@@ -70,7 +70,7 @@
     "order": 7,
     "requiredPrivilege": "app:admin"
   },
-   "reports": {
+  "reports": {
     "id": "bahmni.reports",
     "extensionPointId": "org.bahmni.home.dashboard",
     "type": "link",
@@ -80,7 +80,7 @@
     "order": 8,
     "requiredPrivilege": "app:reports"
   },
-   "bahmniOT": {
+  "bahmniOT": {
     "id": "bahmni.ot",
     "extensionPointId": "org.bahmni.home.dashboard",
     "type": "link",
@@ -160,5 +160,15 @@
     "icon": "fa-calendar-days",
     "order": 13,
     "requiredPrivilege": "app:legacy-appointments"
+  },
+  "clinicalLegacy": {
+    "id": "bahmni.clinical",
+    "extensionPointId": "org.bahmni.home.dashboard",
+    "type": "link",
+    "translationKey": "MODULE_LABEL_CLINICAL_LEGACY_KEY",
+    "url": "/bahmni/clinical/index.html#/default/patient/search",
+    "icon": "fa-stethoscope",
+    "order": 3,
+    "requiredPrivilege": "app:legacy-clinical"
   }
 }

@@ -6,6 +6,11 @@
       "folder": "registration-card"
     },
     {
+      "id": "REG_CARD_LOCAL_V1",
+      "name": "Registration Card (Local)",
+      "folder": "registration-card-local"
+    },
+    {
       "id": "PRESCRIPTION_V1",
       "name": "Prescription",
       "folder": "prescriptions"
