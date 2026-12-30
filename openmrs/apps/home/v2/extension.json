@@ -60,6 +60,17 @@
     "order": 6,
     "requiredPrivilege": "app:adt"
   },
+  "bahmniIpdNew": {
+    "id": "bahmni.ipd.v2",
+    "extensionPointId": "org.bahmni.home.dashboard",
+    "type": "link",
+    "translationKey": "MODULE_LABEL_INPATIENT_MANAGEMENT_KEY",
+    "label": "Inpatient Management",
+    "url": "/bahmni-v2/inpatient-management",
+    "icon": "fa-bed",
+    "order": 6.5,
+    "requiredPrivilege": "app:adt"
+  },
   "admin": {
     "id": "bahmni.admin",
     "extensionPointId": "org.bahmni.home.dashboard",

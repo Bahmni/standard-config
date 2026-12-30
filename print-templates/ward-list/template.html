@@ -1,0 +1,72 @@
+{% extends "_base/landscape.html" %}
+
+{% block title %}{{ computed.title }}{% endblock %}
+
+{% block header %}
+<div class="print-topline">
+  <span>{{ computed.date }}</span>
+  <span>{{ computed.moduleLabel }}</span>
+</div>
+<div class="print-header">
+  <div class="print-title-with-logo">
+    <div>
+      <img src="/bahmni_config/openmrs/apps/home/logo.png" height="30" width="100" alt="logo" />
+      <h1>{{ 'REGISTRATION_INSTITUTION_NAME' | t }}</h1>
+    </div>
+    <span class="clinic-info">{{ computed.locationLine }}</span>
+    <span class="doc-title">{{ computed.title }}</span>
+  </div>
+</div>
+{% endblock %}
+
+{% block styles %}
+@page { size: A4 landscape; margin: 10mm; }
+
+/* Same header pattern as the shipped prescriptions and encounter-prescription templates. */
+.print-topline { display: flex; justify-content: space-between; font-size: 9pt; margin-bottom: 6mm; }
+.print-header { text-align: center; color: #000; margin-bottom: 6mm; }
+.print-header h1 { font-size: 14pt; font-weight: bold; color: #000; font-family: Arial, sans-serif; margin: 0; }
+.print-title-with-logo { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+/* Logo on its own line, the institution name on the next. */
+.print-title-with-logo > div { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; margin-bottom: 4px; }
+.print-title-with-logo img { flex-shrink: 0; }
+.clinic-info { font-size: 12pt; font-weight: bold; margin-top: 4px; }
+.doc-title { font-size: 13pt; font-weight: bold; margin-top: 2mm; }
+
+.print-ward-list-meta { text-align: center; font-size: 10pt; margin-bottom: 5mm; }
+.print-ward-list-meta .line { margin: 0; }
+
+table.ward-list { width: 100%; border-collapse: collapse; }
+table.ward-list th,
+table.ward-list td { border: 1px solid #444; padding: 2px 4px; font-size: 9pt; text-align: left; vertical-align: top; }
+table.ward-list thead { display: table-header-group; }
+table.ward-list tr { page-break-inside: avoid; page-break-after: auto; }
+table.ward-list thead th { background: #eee; font-weight: bold; }
+{% endblock %}
+
+{% block content %}
+<div class="print-ward-list-meta">
+  <p class="line"><strong>{{ computed.labels.occupancyLabel }}:</strong> {{ computed.occupancy }} {{ computed.labels.occupiedLabel }}</p>
+</div>
+
+{% if computed.hasRows %}
+<table class="ward-list">
+  <thead>
+    <tr>
+      {% for heading in computed.headings %}
+      <th>{{ heading }}</th>
+      {% endfor %}
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in computed.rows %}
+    <tr>
+      {% for cell in row %}
+      <td>{{ cell }}</td>
+      {% endfor %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

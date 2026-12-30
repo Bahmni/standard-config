@@ -40,6 +40,16 @@
     "order": 4,
     "requiredPrivilege": "app:adt"
   },
+  "cmdPaletteNavInpatientManagement": {
+    "id": "org.bahmni.commandpalette.nav.inpatientmanagement",
+    "extensionPointId": "org.bahmni.commandpalette.navItem",
+    "type": "link",
+    "translationKey": "COMMAND_PALETTE_NAV_INPATIENT_MANAGEMENT",
+    "url": "/bahmni-v2/inpatient-management",
+    "icon": "fa-bed",
+    "order": 4.5,
+    "requiredPrivilege": "app:adt"
+  },
   "cmdPaletteNavOT": {
     "id": "org.bahmni.commandpalette.nav.ot",
     "extensionPointId": "org.bahmni.commandpalette.navItem",
