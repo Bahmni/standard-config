@@ -397,6 +397,94 @@
         </sql>
     </changeSet>
 
+    <changeSet id="BAH-5126-20261221-retire-admission-to-hospital-decision" author="Bahmni" runAlways="true">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from concept where uuid = 'ac4d3e94-03f3-458a-9cb1-9c2ab3c3a3f7' and retired = FALSE;
+            </sqlCheck>
+            <sqlCheck expectedResult="2">
+                select count(distinct c.concept_id) from concept c
+                join concept_reference_map m on m.concept_id = c.concept_id
+                join concept_map_type mt on mt.concept_map_type_id = m.concept_map_type_id and mt.name = 'SAME-AS'
+                join concept_reference_term crt on crt.concept_reference_term_id = m.concept_reference_term_id and crt.code = 'Admission Decision'
+                join concept_reference_source s on s.concept_source_id = crt.concept_source_id and s.name = 'org.openmrs.module.emrapi'
+                where c.retired = FALSE;
+            </sqlCheck>
+        </preConditions>
+        <comment>Retire 'Admission to hospital decision', a duplicate of the concept mapped as org.openmrs.module.emrapi:Admission Decision (CIEL v2026-11-25)</comment>
+        <sql>
+            UPDATE concept SET retired = TRUE, retired_by = 1, date_retired = NOW(),
+                retire_reason = 'Duplicate of org.openmrs.module.emrapi:Admission Decision after the CIEL v2026-11-25 upgrade'
+            WHERE uuid = 'ac4d3e94-03f3-458a-9cb1-9c2ab3c3a3f7' AND retired = FALSE;
+        </sql>
+    </changeSet>
+
+    <changeSet id="BAH-5126-20261221-retire-admission-denied" author="Bahmni" runAlways="true">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from concept where uuid = 'cc6a6126-b8a1-4d2d-9a35-31f9be7c5e68' and retired = FALSE;
+            </sqlCheck>
+            <sqlCheck expectedResult="2">
+                select count(distinct c.concept_id) from concept c
+                join concept_reference_map m on m.concept_id = c.concept_id
+                join concept_map_type mt on mt.concept_map_type_id = m.concept_map_type_id and mt.name = 'SAME-AS'
+                join concept_reference_term crt on crt.concept_reference_term_id = m.concept_reference_term_id and crt.code = 'Deny Admission'
+                join concept_reference_source s on s.concept_source_id = crt.concept_source_id and s.name = 'org.openmrs.module.emrapi'
+                where c.retired = FALSE;
+            </sqlCheck>
+        </preConditions>
+        <comment>Retire 'Admission denied', a duplicate of the concept mapped as org.openmrs.module.emrapi:Deny Admission (CIEL v2026-11-25)</comment>
+        <sql>
+            UPDATE concept SET retired = TRUE, retired_by = 1, date_retired = NOW(),
+                retire_reason = 'Duplicate of org.openmrs.module.emrapi:Deny Admission after the CIEL v2026-11-25 upgrade'
+            WHERE uuid = 'cc6a6126-b8a1-4d2d-9a35-31f9be7c5e68' AND retired = FALSE;
+        </sql>
+    </changeSet>
+
+    <changeSet id="BAH-5126-20261221-retire-inpatient-patient-disposition" author="Bahmni" runAlways="true">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from concept where uuid = 'ce085d74-323c-4c9a-9fdf-051de81dd020' and retired = FALSE;
+            </sqlCheck>
+            <sqlCheck expectedResult="2">
+                select count(distinct c.concept_id) from concept c
+                join concept_reference_map m on m.concept_id = c.concept_id
+                join concept_map_type mt on mt.concept_map_type_id = m.concept_map_type_id and mt.name = 'SAME-AS'
+                join concept_reference_term crt on crt.concept_reference_term_id = m.concept_reference_term_id and crt.code = 'Disposition'
+                join concept_reference_source s on s.concept_source_id = crt.concept_source_id and s.name = 'org.openmrs.module.emrapi'
+                where c.retired = FALSE;
+            </sqlCheck>
+        </preConditions>
+        <comment>Retire 'Inpatient patient disposition', a duplicate of the concept mapped as org.openmrs.module.emrapi:Disposition (CIEL v2026-11-25)</comment>
+        <sql>
+            UPDATE concept SET retired = TRUE, retired_by = 1, date_retired = NOW(),
+                retire_reason = 'Duplicate of org.openmrs.module.emrapi:Disposition after the CIEL v2026-11-25 upgrade'
+            WHERE uuid = 'ce085d74-323c-4c9a-9fdf-051de81dd020' AND retired = FALSE;
+        </sql>
+    </changeSet>
+
+    <changeSet id="BAH-5126-20261221-retire-inpatient-disposition-construct" author="Bahmni" runAlways="true">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from concept where uuid = '9ceedfb7-60e4-42ce-a11e-f2dbabc82112' and retired = FALSE;
+            </sqlCheck>
+            <sqlCheck expectedResult="2">
+                select count(distinct c.concept_id) from concept c
+                join concept_reference_map m on m.concept_id = c.concept_id
+                join concept_map_type mt on mt.concept_map_type_id = m.concept_map_type_id and mt.name = 'SAME-AS'
+                join concept_reference_term crt on crt.concept_reference_term_id = m.concept_reference_term_id and crt.code = 'Disposition Concept Set'
+                join concept_reference_source s on s.concept_source_id = crt.concept_source_id and s.name = 'org.openmrs.module.emrapi'
+                where c.retired = FALSE;
+            </sqlCheck>
+        </preConditions>
+        <comment>Retire 'Inpatient disposition construct', a duplicate of the concept mapped as org.openmrs.module.emrapi:Disposition Concept Set (CIEL v2026-11-25)</comment>
+        <sql>
+            UPDATE concept SET retired = TRUE, retired_by = 1, date_retired = NOW(),
+                retire_reason = 'Duplicate of org.openmrs.module.emrapi:Disposition Concept Set after the CIEL v2026-11-25 upgrade'
+            WHERE uuid = '9ceedfb7-60e4-42ce-a11e-f2dbabc82112' AND retired = FALSE;
+        </sql>
+    </changeSet>
+
     <include file="override_ciel_immunization_valueset.xml" relativeToChangelogFile="true"/>
     <include file="override_ciel_vaccination_site_valueset.xml" relativeToChangelogFile="true"/>
 </databaseChangeLog>
