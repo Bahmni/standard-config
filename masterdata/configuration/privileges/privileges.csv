@@ -12,3 +12,13 @@ Uuid,Privilege name,Description
 ,app:adt:approveAmendNote,Allows to approve amended note in IPD
 ,app:legacy-appointments,Privilege to view legacy appointment scheduling tile
 ,app:legacy-clinical,Privilege to view legacy clinical tile
+,Add Medications,Privilege to add Medications
+,Add Vaccinations,Privilege to add Vaccinations
+,Get Medications,Privilege to get Medications
+,Get Patient Documents,Privilege to get Patient Documents
+,Get Vaccinations,Privilege to get Vaccinations
+,View Conditions,Privilege to view Conditions
+,View Diagnoses,Privilege to view Diagnoses
+,View Medications,Privilege to view Medications
+,View Patient Documents,Privilege to view Patient Documents
+,View Vaccinations,Privilege to view Vaccinations
