@@ -114,13 +114,13 @@
                     "numberOfVisits":4
                 }
             },
-            "pacs":{  
+            "pacs":{
                 "orderType":"Radiology Order",
                 "type":"pacsOrders",
                 "translationKey":"DASHBOARD_TITLE_PACS_KEY",
                 "displayOrder":11,
-                "dashboardConfig":{  
-                    "pacsImageUrl":"/oviyam2/oviyam?patientID={{patientID}}&accessionNumber={{orderNumber}}",
+                "pacsStudyUrl":"/ohif/viewer?StudyInstanceUIDs={{studyUID}}&multimonitor=secondary",
+                "dashboardConfig":{
                     "numberOfVisits":4
                 }
             },
